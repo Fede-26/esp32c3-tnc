@@ -43,8 +43,8 @@ Free: 0, 1, 4, 20 and 21. The chip reads 2, 8 and 9 when it starts, so the circu
 | ------ | ---------------------- | ------------------------------------ |
 | SPK    | 2.5 mm plug, tip       | Tip                                  |
 | GND    | 2.5 mm plug, sleeve    | Sleeve                               |
-| MIC    | 3.5 mm plug, ring      | Second ring                          |
-| PTT    | 3.5 mm plug, sleeve    | Second ring, through 2 kΩ            |
+| MIC    | 3.5 mm plug, ring      | Contact 3 from the tip, second ring  |
+| PTT    | 3.5 mm plug, sleeve    | Contact 3 too, through 2 kΩ          |
 
 The Baofeng cable was tried in both directions. The FT-70D cable follows published circuits and was not tried yet. The [guide](../how-to/connect-a-radio.md) has the sources and the settings of the radios.
 

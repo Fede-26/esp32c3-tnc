@@ -76,7 +76,10 @@ static bool show(screen_t screen)
 static void find(void)
 {
     const i2c_device_config_t device = {.dev_addr_length = I2C_ADDR_BIT_LEN_7, .device_address = ADDRESS, .scl_speed_hz = 400000};
-    if (bus && i2c_master_probe(bus, ADDRESS, 100) == ESP_OK) i2c_master_bus_add_device(bus, &device, &oled);
+    if (!bus) return;
+    if (i2c_master_probe(bus, ADDRESS, 100) == ESP_OK) i2c_master_bus_add_device(bus, &device, &oled);
+    // A restart can cut a transfer in half. The display then holds the data line until it gets the missing clocks.
+    else i2c_master_bus_reset(bus);
 }
 
 static bool pressed(void) { return !gpio_get_level(PIN_BUTTON); }

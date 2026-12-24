@@ -42,3 +42,11 @@ about 6 seconds.
 
 `display=no` means that it does not answer at address 0x3C. Everything else works without it. The TNC looks for it again
 every second. Version 0.1.0 looked only once at the start: press **RST**, or install a newer one.
+
+## The pages or the menu move by themselves
+
+Something pulls GPIO 9, the **BOOT** button, to ground. It can also change and save settings, so check them afterwards with `tools/tnc.py PORT settings`.
+
+1. Turn the radio off and unplug it.
+2. Look at the solder side around GPIO 9, in H2. Its pad connects to nothing. Search for a bridge or flux towards GPIO 10 in H1, GPIO 8 in H3 and R4 in I2.
+3. Clean the pads with isopropyl alcohol, let them dry and try again.

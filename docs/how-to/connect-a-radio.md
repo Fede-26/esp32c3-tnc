@@ -29,12 +29,14 @@ You need one 3.5 mm plug with 4 contacts (TRRS). Microphone and PTT share a cont
 
 | Wire of the board | Contact                        |
 | ----------------- | ------------------------------ |
-| SPK               | Tip                            |
-| GND               | Sleeve                         |
-| MIC               | Second ring, directly          |
-| PTT               | Second ring, **through 2 kΩ**  |
+| SPK               | 1, tip                         |
+| GND               | 4, sleeve                      |
+| MIC               | 3, second ring, directly       |
+| PTT               | 3, second ring, **through 2 kΩ** |
 
-The first ring, next to the tip, carries the clone data of the radio. Leave it free. Put the 2 kΩ inside the plug or the cable, so that the same board also fits a Baofeng.
+Count the contacts from the tip: 1 is the tip, 2 the first ring, 3 the second ring and 4 the sleeve, next to the handle. The [schematic](../images/schematic.svg) shows them.
+
+Contact 2 carries the clone data of the radio. Leave it free. Put the 2 kΩ inside the plug or the cable, so that the same board also fits a Baofeng.
 
 Set the radio:
 
