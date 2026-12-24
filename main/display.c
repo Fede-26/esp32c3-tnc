@@ -20,6 +20,7 @@
 #define AGAIN (600 / TICK) // while the button stays down
 #define FORGOTTEN (30000 / TICK)
 
+static i2c_master_bus_handle_t bus;
 static i2c_master_dev_handle_t oled;
 static view_t view = {.code = -1};
 static menu_t menu;
@@ -67,6 +68,13 @@ static bool show(screen_t screen)
         if (!write(place, sizeof place) || !write(line, sizeof line)) return false;
     }
     return true;
+}
+
+// The TNC also works on a board without a display.
+static void find(void)
+{
+    const i2c_device_config_t device = {.dev_addr_length = I2C_ADDR_BIT_LEN_7, .device_address = ADDRESS, .scl_speed_hz = 400000};
+    if (bus && i2c_master_probe(bus, ADDRESS, 100) == ESP_OK) i2c_master_bus_add_device(bus, &device, &oled);
 }
 
 static bool pressed(void) { return !gpio_get_level(PIN_BUTTON); }
@@ -128,7 +136,10 @@ static void task(void *unused)
     while (true) {
         vTaskDelay(pdMS_TO_TICKS(TICK));
         button();
-        if (!oled || ++tick % 10) continue;
+        if (++tick % 10) continue;
+        // When the power comes on, the display can be slower than the chip.
+        if (!oled && tick % 50 == 0) find();
+        if (!oled) continue;
         if (!ready) {
             ready = begin();
             memset(shown, 0xFF, sizeof shown); // the memory of the display starts with noise
@@ -162,7 +173,6 @@ void display_start(void)
     strlcpy(view.name, links_name(), sizeof view.name);
     strlcpy(view.password, settings.hotspot, sizeof view.password);
 
-    i2c_master_bus_handle_t bus;
     const i2c_master_bus_config_t config = {
         .i2c_port = I2C_NUM_0,
         .sda_io_num = PIN_SDA,
@@ -171,8 +181,6 @@ void display_start(void)
         .glitch_ignore_cnt = 7,
         .flags.enable_internal_pullup = true,
     };
-    const i2c_device_config_t device = {.dev_addr_length = I2C_ADDR_BIT_LEN_7, .device_address = ADDRESS, .scl_speed_hz = 400000};
-    // The TNC also works on a board without a display.
-    if (i2c_new_master_bus(&config, &bus) == ESP_OK && i2c_master_probe(bus, ADDRESS, 100) == ESP_OK) i2c_master_bus_add_device(bus, &device, &oled);
+    if (i2c_new_master_bus(&config, &bus) == ESP_OK) find();
     xTaskCreate(task, "display", 3072, NULL, 2, NULL);
 }
