@@ -37,20 +37,20 @@ It helps against short gaps and clicks. Against even noise it helps less: the ta
 Packets decoded, more is better. The recordings were made for these tests, with 200 packets each and more and more noise. The filters were tuned on others. Direwolf is
 version 1.7.
 
-| 200 packets with                         | c3-tnc   | Direwolf | Direwolf `-P A+ -F 1` |
-| ---------------------------------------- | -------- | -------- | --------------------- |
-| All eight kinds of noise, 1600 packets   | **1002** | 658      | 879                   |
+| 200 packets with                       | esp32c3-tnc | Direwolf | Direwolf `-P A+ -F 1` |
+| -------------------------------------- | ----------- | -------- | --------------------- |
+| All eight kinds of noise, 1600 packets | **1002**    | 658      | 879                   |
 
-| 100 packets of Direwolf's `gen_packets`  | c3-tnc | Direwolf | Direwolf `-P A+ -F 1` |
-| ---------------------------------------- | ------ | -------- | --------------------- |
-| AX.25                                    | **44** | 35       | 40                    |
-| FX.25, 16 check bytes                    | **50** | 43       | 47                    |
-| FX.25, 32 check bytes                    | 50     | 47       | **51**                |
+| 100 packets of Direwolf's `gen_packets` | esp32c3-tnc | Direwolf | Direwolf `-P A+ -F 1` |
+| --------------------------------------- | ----------- | -------- | --------------------- |
+| AX.25                                   | **44**      | 35       | 40                    |
+| FX.25, 16 check bytes                   | **50**      | 43       | 47                    |
+| FX.25, 32 check bytes                   | 50          | 47       | **51**                |
 
-| Packets from a real radio, recorded with a microphone | c3-tnc | Direwolf | Direwolf `-P A+ -F 1` |
-| ----------------------------------------------------- | ------ | -------- | --------------------- |
-| First recording, with loud noise in the room          | 10     | 9        | 10                    |
-| Second recording, 12 packets                          | 12     | 12       | not measured          |
+| Packets from a real radio, recorded with a microphone | esp32c3-tnc | Direwolf | Direwolf `-P A+ -F 1` |
+| ----------------------------------------------------- | ----------- | -------- | --------------------- |
+| First recording, with loud noise in the room          | 10          | 9        | 10                    |
+| Second recording, 12 packets                          | 12          | 12       | not measured          |
 
 Without the repair, 795 instead of 1002 packets of the first table arrive. In 6400 noisy packets no wrong one was accepted, and none in five minutes of pure noise.
 

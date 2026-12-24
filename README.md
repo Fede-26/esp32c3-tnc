@@ -1,4 +1,4 @@
-# c3-tnc
+# esp32c3-tnc
 
 A packet radio TNC on an ESP32-C3 board that costs a few euros, with a small display. It connects a handheld radio to an APRS app over Bluetooth, Wi-Fi or
 USB.
