@@ -11,7 +11,7 @@
 - [Set the volume and the transmit level](how-to/set-the-levels.md)
 - [Connect a phone over Bluetooth](how-to/connect-over-bluetooth.md)
 - [Connect over Wi-Fi](how-to/connect-over-wifi.md)
-- [Connect a computer over USB](how-to/connect-over-usb.md)
+- [Connect a computer or a phone over USB](how-to/connect-over-usb.md)
 - [Solve a problem](how-to/solve-a-problem.md)
 - [Change the firmware](how-to/change-the-firmware.md)
 

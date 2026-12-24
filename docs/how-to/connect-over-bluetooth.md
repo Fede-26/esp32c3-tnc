@@ -1,8 +1,8 @@
 # Connect a phone over Bluetooth
 
 Bluetooth is the standard mode. The app must support KISS over Bluetooth Low Energy with the
-[common profile](https://github.com/hessu/aprs-specs/blob/master/BLE-KISS-API.md). Apps for classic Bluetooth do not find the TNC: this chip has no classic
-Bluetooth.
+[common profile](https://github.com/hessu/aprs-specs/blob/master/BLE-KISS-API.md). Apps for classic Bluetooth, such as [APRSdroid](https://github.com/ge0rg/aprsdroid), do not find the TNC: this chip has no classic
+Bluetooth. Use them [over USB](connect-over-usb.md) or [over Wi-Fi](connect-over-wifi.md).
 
 1. If the first line of the display does not say `BLE`, choose `BLE` in the [menu](../reference/display.md#menu): hold **BOOT** for a second to open it, and
    again to change `Connection`. Then press briefly until `Save`, and hold.

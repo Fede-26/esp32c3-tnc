@@ -21,6 +21,16 @@ Transmission works with FX.25 too. The [measurements](docs/explanation/modem.md#
 
 Not tested yet: a connection from a phone over Wi-Fi, the FT-70D cable and the layout for the perfboard.
 
+## Apps for Android
+
+|           | [Callstone](https://github.com/Fede-26/callstone) | [APRSdroid](https://github.com/ge0rg/aprsdroid) |
+| --------- | ------------------------ | --------------------------------------- |
+| Bluetooth | Yes, tested with a radio | No, it only knows classic Bluetooth     |
+| USB       | Yes, not tested yet      | It has KISS over USB, not tested yet    |
+| Wi-Fi     | Yes, not tested yet      | It has KISS over TCP, not tested yet    |
+
+USB works in every mode, so it is there when Bluetooth is not. The guides: [Bluetooth](docs/how-to/connect-over-bluetooth.md), [USB](docs/how-to/connect-over-usb.md), [Wi-Fi](docs/how-to/connect-over-wifi.md).
+
 ## The version for the Raspberry Pi Pico
 
 [pico_tnc](https://github.com/Fede-26/pico_tnc) uses the same radio circuit with a Raspberry Pi Pico or an RP2040-Zero.
