@@ -16,10 +16,10 @@ USB.
 
 ## Status
 
-Early development. On a breadboard with a Baofeng it receives and transmits: packets went from a phone with [Callstone](https://github.com/Fede-26/callstone), over Bluetooth, to a second radio and back.
+Early development. On a breadboard and soldered on the perfboard, with a Baofeng, it receives and transmits: packets went from a phone with [Callstone](https://github.com/Fede-26/callstone), over Bluetooth, to a second radio and back.
 Transmission works with FX.25 too. The [measurements](docs/explanation/modem.md#with-radios) have the numbers. The radio transmitted into a dummy load, so the range on the air is unknown.
 
-Not tested yet: a connection from a phone over Wi-Fi, the FT-70D cable and the layout for the perfboard.
+Not tested yet: a connection from a phone over Wi-Fi, and the FT-70D cable.
 
 ## Apps for Android
 

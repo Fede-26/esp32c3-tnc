@@ -61,7 +61,7 @@ These numbers have limits. Most of the noise is computed, by the same people who
 
 ### With radios
 
-The board on a breadboard with a Baofeng, a Yaesu FT-70D as the second radio, and a phone with Callstone over Bluetooth. The Baofeng transmitted into a dummy load, near the FT-70D. A computer
+The board, on a breadboard except where the table says otherwise, with a Baofeng, a Yaesu FT-70D as the second radio, and a phone with Callstone over Bluetooth. The Baofeng transmitted into a dummy load, near the FT-70D. A computer
 recorded the FT-70D with its microphone and decoded the recording with this modem.
 
 | Test                                                    | Decoded |
@@ -69,8 +69,10 @@ recorded the FT-70D with its microphone and decoded the recording with this mode
 | Reception, from the FT-70D to the phone                 | 5 of 5  |
 | Transmission, from the phone to the FT-70D              | 3 of 3  |
 | Transmission with 32 check bytes                        | 5 of 5  |
+| Soldered board, reception                               | 5 of 5  |
+| Soldered board, transmission with 32 check bytes        | 9 of 9  |
 
-No packet needed a repair. To see the check bytes work, a gap of 20 or 35 ms was cut into each packet of the last recording, with the other repair turned off. With the gap inside the frame FX.25 gave back
+One packet of the soldered board needed the check bytes, the others nothing. The squelch of the FT-70D was closed before five of those nine packets, and opened by itself. To see the check bytes work, a gap of 20 or 35 ms was cut into each packet of the recording from the breadboard, with the other repair turned off. With the gap inside the frame FX.25 gave back
 4 or 5 packets of 5.
 
 The same position took 0.8 seconds of tones without FX.25, and 1.1 with 32 check bytes.

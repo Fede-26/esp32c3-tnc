@@ -7,7 +7,7 @@ Build the circuit on a breadboard first and try it with your radio. The levels d
 ## Solder
 
 The layout is for a perfboard with separate pads, 14 by 9 holes, about 36 by 23 mm. The ESP32-C3 sits on two female rows of 8 contacts. Under it there are only resistors and
-diodes that lie flat. The higher parts are next to it. The circuit works on a breadboard, but **nobody has built this layout yet**.
+diodes that lie flat. The higher parts are next to it. One board with this layout was built, and it receives and transmits.
 
 1. Solder the resistors and the diodes flat on the board, with their holes 10.16 mm apart, then the capacitors and the transistor, as in the picture. Watch the band of the diodes and the flat side of the
    transistor.

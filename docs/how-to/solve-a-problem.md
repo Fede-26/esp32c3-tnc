@@ -40,4 +40,5 @@ about 6 seconds.
 
 ## The display stays dark
 
-`display=no` means that it does not answer at address 0x3C. Everything else works without it.
+`display=no` means that it does not answer at address 0x3C. Everything else works without it. The TNC looks for it again
+every second. Version 0.1.0 looked only once at the start: press **RST**, or install a newer one.
