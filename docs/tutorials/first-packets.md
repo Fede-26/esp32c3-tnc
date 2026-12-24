@@ -1,14 +1,14 @@
 # Your first packets, without a radio
 
 In this tutorial you put the firmware on a bare board and let the modem decode packets that it made itself. You need no radio and no soldering. It takes
-about half an hour, most of it for the download of the tools.
+about ten minutes.
 
 You need:
 
 - an ESP32-C3 board with a 0.42 inch OLED,
 - a USB-C cable that carries data,
-- a computer with macOS or Linux, [ESP-IDF 6.1](https://docs.espressif.com/projects/esp-idf/en/v6.1/esp32c3/get-started/index.html) and
-  [uv](https://docs.astral.sh/uv/).
+- a computer with macOS or Linux, and [uv](https://docs.astral.sh/uv/),
+- the file `esp32c3-tnc-VERSION.bin` of the latest [release](https://github.com/Fede-26/esp32c3-tnc/releases), and this repository for its `tools` folder.
 
 ## 1. Find the port
 
@@ -25,21 +25,23 @@ The rest of this page calls it `PORT`. If the list is empty, hold **BOOT**, pres
 The board may come with a program that you want back one day:
 
 ```sh
-esptool --port PORT read-flash 0 0x400000 old-program.bin
+uvx esptool --port PORT read-flash 0 0x400000 old-program.bin
 ```
 
-## 3. Build and write the firmware
-
-In the folder of this project, in a terminal where ESP-IDF is active:
+## 3. Write the firmware
 
 ```sh
-idf.py -p PORT flash
+uvx esptool --chip esp32c3 --port PORT write-flash 0 esp32c3-tnc-VERSION.bin
 ```
 
-The first build takes some minutes. Then the board restarts, and the display shows `BLE`, `NO AUDIO` and a name such as `TNC-1A2B`. That name is the one of
+The board restarts, and the display shows `BLE`, `NO AUDIO` and a name such as `TNC-1A2B`. That name is the one of
 your board.
 
+This command also erases the settings of an older version. To build the firmware yourself, read [Change the firmware](../how-to/change-the-firmware.md).
+
 ## 4. Ask how it is
+
+In the folder of this project:
 
 ```sh
 tools/tnc.py PORT status
