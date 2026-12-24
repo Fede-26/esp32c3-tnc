@@ -1,0 +1,36 @@
+# c3-tnc
+
+A packet radio TNC on an ESP32-C3 board that costs a few euros, with a small display. It connects a handheld radio to an APRS app over Bluetooth, Wi-Fi or
+USB.
+
+![The pages of the display](docs/images/display.png)
+
+- **1200 baud AFSK**, the packet radio of VHF, in both directions.
+- **KISS** over USB, over Bluetooth Low Energy, and over TCP on its own Wi-Fi network or on yours.
+- **Decodes weak and distorted packets**: 16 slicers, filters against hum and clicks, and repair of wrong bits. In our [measurements](docs/explanation/modem.md#measurements)
+  it decodes more packets than Direwolf 1.7 with its standard options.
+- **FX.25** forward error correction. Older receivers still decode the packets.
+- **Shows the volume** of the radio as low, good or high, the last station and its message.
+- **Pairs with a code** on the display, so that nobody else transmits with your radio.
+
+## Status
+
+Early development. The firmware runs on the board: the modem, transmission and reception through the pins of the chip, USB, the four modes and the display controller were
+tested there. The radio circuit works with a Raspberry Pi Pico and a Baofeng, and nobody has tried it yet with this board. A connection over Bluetooth and one over Wi-Fi are not tested
+with a phone yet.
+
+## Start here
+
+| You want to                                 | Read                                                                 |
+| ------------------------------------------- | -------------------------------------------------------------------- |
+| Try the firmware on a bare board            | [Your first packets, without a radio](docs/tutorials/first-packets.md) |
+| Build the circuit and connect a radio       | [Build the board](docs/how-to/build-the-board.md)                    |
+| Do one thing                                | [How-to guides](docs/README.md#how-to-guides)                        |
+| Look up a pin, a setting or a command       | [Reference](docs/README.md#reference)                                |
+| Know how it works and why                   | [Explanation](docs/README.md#explanation)                            |
+
+You need an amateur radio licence to transmit.
+
+## Licence
+
+[BSD 3-Clause](LICENSE). Parts by others are in [THIRD-PARTY.md](THIRD-PARTY.md).

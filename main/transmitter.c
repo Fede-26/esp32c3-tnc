@@ -5,6 +5,7 @@
 #include <esp_random.h>
 #include <freertos/FreeRTOS.h>
 #include <freertos/message_buffer.h>
+#include <freertos/semphr.h>
 #include <freertos/task.h>
 #include <string.h>
 #include "board.h"
@@ -20,6 +21,7 @@
 
 volatile int kiss_delay, kiss_persistence, kiss_slot, kiss_duplex;
 static MessageBufferHandle_t queue;
+static SemaphoreHandle_t writing;
 static i2s_chan_handle_t sound;
 static volatile bool on;
 
@@ -34,7 +36,12 @@ bool transmitter_on(void) { return on; }
 
 bool transmitter_send(const uint8_t *frame, int size)
 {
-    return size >= HDLC_LEAST && size <= HDLC_MOST && xMessageBufferSend(queue, frame, size, 0) == size;
+    if (size < HDLC_LEAST || size > HDLC_MOST) return false;
+    // The buffer allows one writer at a time, and each connection has its own task.
+    xSemaphoreTake(writing, portMAX_DELAY);
+    bool sent = xMessageBufferSend(queue, frame, size, 0) == size;
+    xSemaphoreGive(writing);
+    return sent;
 }
 
 /** Waits until the channel is free, then for as many slots as the dice say, so that two stations do not start together. */
@@ -98,6 +105,7 @@ void transmitter_start(void)
     kiss_persistence = settings.persistence;
     kiss_slot = settings.slot;
     queue = xMessageBufferCreate(4096);
+    writing = xSemaphoreCreateMutex();
 
     i2s_chan_config_t channel = I2S_CHANNEL_DEFAULT_CONFIG(I2S_NUM_0, I2S_ROLE_MASTER);
     channel.dma_desc_num = 4;
