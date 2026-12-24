@@ -35,5 +35,5 @@ Leave the ESP32-C3 out and use a multimeter:
 
 1. Insert the ESP32-C3, with its USB connector towards row 1. **Do not connect the radio yet.**
 2. Connect USB and run `tools/tnc.py PORT status`. `middle` must be near 1650 mV. If it is not, check R2, R3, D1 and D2.
-3. Turn the radio off, connect the cable, and turn the radio on. It must not transmit. If it does, unplug it and check Q1, R8 and R9.
+3. [Connect the radio](connect-a-radio.md). It must not transmit. If it does, unplug it and check Q1, R8 and R9.
 4. [Set the volume and the transmit level](set-the-levels.md).

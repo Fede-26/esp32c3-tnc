@@ -7,6 +7,7 @@
 ## How-to guides
 
 - [Build the board](how-to/build-the-board.md)
+- [Connect a Baofeng or a Yaesu FT-70D](how-to/connect-a-radio.md)
 - [Set the volume and the transmit level](how-to/set-the-levels.md)
 - [Connect a phone over Bluetooth](how-to/connect-over-bluetooth.md)
 - [Connect over Wi-Fi](how-to/connect-over-wifi.md)

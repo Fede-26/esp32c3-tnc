@@ -46,7 +46,7 @@ Free: 0, 1, 4, 20 and 21. The chip reads 2, 8 and 9 when it starts, so the circu
 | MIC    | 3.5 mm plug, ring      | Second ring                          |
 | PTT    | 3.5 mm plug, sleeve    | Second ring, through 2 kΩ            |
 
-The Baofeng cable was tried with this circuit. The contacts of the FT-70D come from the manual of a similar radio and are **not confirmed**: check them before you connect it.
+The Baofeng cable was tried with this circuit on a Raspberry Pi Pico. The FT-70D cable follows published circuits and was not tried yet. The [guide](../how-to/connect-a-radio.md) has the sources and the settings of the radios.
 
 ## Measured
 

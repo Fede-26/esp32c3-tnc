@@ -52,6 +52,9 @@ version 1.7.
 | First recording, with loud noise in the room          | 10          | 9        | 10                    |
 | Second recording, 12 packets                          | 12          | 12       | not measured          |
 
+On the first table the modem of our [pico_tnc](https://github.com/Fede-26/pico_tnc) decodes 741 packets. It has one path, four fixed slicers next to the original one, and no repair. The second path of this modem alone, with the repair, decodes 982, and the
+first one alone 816. Both together are only a little better than the second one.
+
 Without the repair, 795 instead of 1002 packets of the first table arrive. In 6400 noisy packets no wrong one was accepted, and none in five minutes of pure noise.
 
 These numbers have limits. Most of the noise is computed, by the same people who wrote the modem. They come from a computer, where the sound did not pass through the converter of the chip. No comparison on the air exists yet.

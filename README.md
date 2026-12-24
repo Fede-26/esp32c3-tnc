@@ -17,15 +17,29 @@ USB.
 ## Status
 
 Early development. The firmware runs on the board: the modem, transmission and reception through the pins of the chip, USB, the four modes and the display controller were
-tested there. The radio circuit works with a Raspberry Pi Pico and a Baofeng, and nobody has tried it yet with this board. A connection over Bluetooth and one over Wi-Fi are not tested
-with a phone yet.
+tested there. [Callstone](https://github.com/Fede-26/callstone) connects to it over Bluetooth. The radio circuit works with a Raspberry Pi Pico and a Baofeng, and nobody has tried it yet with this board. A connection
+from a phone over Wi-Fi is not tested yet.
+
+## The version for the Raspberry Pi Pico
+
+[pico_tnc](https://github.com/Fede-26/pico_tnc) uses the same radio circuit with a Raspberry Pi Pico or an RP2040-Zero.
+
+|                                   | esp32c3-tnc              | pico_tnc                                       |
+| --------------------------------- | ------------------------ | ---------------------------------------------- |
+| Connection                        | Bluetooth, Wi-Fi, USB    | USB, serial wires                              |
+| Display                           | Yes, with a menu         | No, an LED shows the volume                    |
+| TNC with commands and a mailbox   | No, KISS only            | Yes, or KISS                                   |
+| Transmit level                    | In the settings          | With resistors                                 |
+| Packets decoded in the same test  | 1002 of 1600             | 741 of 1600                                    |
+| Tried with a radio                | Not yet                  | Yes, with a Baofeng                            |
 
 ## Start here
 
 | You want to                                 | Read                                                                 |
 | ------------------------------------------- | -------------------------------------------------------------------- |
 | Try the firmware on a bare board            | [Your first packets, without a radio](docs/tutorials/first-packets.md) |
-| Build the circuit and connect a radio       | [Build the board](docs/how-to/build-the-board.md)                    |
+| Build the circuit                           | [Build the board](docs/how-to/build-the-board.md)                    |
+| Connect a Baofeng or a Yaesu FT-70D         | [Connect a radio](docs/how-to/connect-a-radio.md)                    |
 | Do one thing                                | [How-to guides](docs/README.md#how-to-guides)                        |
 | Look up a pin, a setting or a command       | [Reference](docs/README.md#reference)                                |
 | Know how it works and why                   | [Explanation](docs/README.md#explanation)                            |
