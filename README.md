@@ -1,7 +1,9 @@
 # esp32c3-tnc
 
 A packet radio TNC on an ESP32-C3 board that costs a few euros, with a small display. It connects a handheld radio to an APRS app over Bluetooth, Wi-Fi or
-USB.
+USB. The other parts are those of a classic Arduino starter kit.
+
+The Bluetooth connection was developed for [Callstone](https://github.com/Fede-26/callstone), my APRS app for Android.
 
 ![The pages of the display](docs/images/display.png)
 
@@ -14,6 +16,35 @@ USB.
 - **Shows the volume** of the radio as low, good or high, the last station and its message.
 - **Pairs with a code** on the display, so that nobody else transmits with your radio.
 
+## What you need
+
+**The board**: an ESP32-C3 with a 0.42 inch OLED on it, a **BOOT** button and USB-C. It has two rows of 8 pins and measures about 25 by 20 mm. Shops sell it
+under several names: search for `ESP32-C3 0.42 OLED`. This project uses a purple one. The display must be on GPIO 5 (SDA) and 6 (SCL), as on the
+[ESP32C3 0.42 OLED](https://docs.zephyrproject.org/latest/boards/01space/esp32c3_042_oled/doc/index.html) in the Zephyr documentation. The [hardware reference](docs/reference/hardware.md#board) has the details.
+
+**From an Arduino starter kit**, or bought apart for little money:
+
+| Quantity | Part                                                     |
+| -------- | -------------------------------------------------------- |
+| 5        | Resistor, 10 kΩ                                          |
+| 2        | Resistor, 1 kΩ                                           |
+| 2        | Resistor, 220 Ω                                          |
+| 3        | Ceramic capacitor, 100 nF, marked 104                    |
+| 2        | Diode, 1N4007                                            |
+| 1        | NPN transistor, PN2222                                   |
+| 1        | Breadboard, with jumper wires                            |
+
+Kits differ, so check yours against the list.
+
+**Not in the kit**:
+
+- a handheld radio, and a [cable or plugs](docs/how-to/connect-a-radio.md) for its microphone and speaker sockets,
+- a USB-C cable that carries data,
+- a multimeter, to check the circuit before the first start,
+- for the soldered version, a perfboard of at least 14 by 9 holes, two female rows of 8 contacts and a soldering iron.
+
+To try the firmware alone, the board and the USB cable are enough: see the [tutorial](docs/tutorials/first-packets.md).
+
 ## Status
 
 Early development. On a breadboard and soldered on the perfboard, with a Baofeng, it receives and transmits: packets went from a phone with [Callstone](https://github.com/Fede-26/callstone), over Bluetooth, to a second radio and back.
@@ -22,6 +53,9 @@ Transmission works with FX.25 too. The [measurements](docs/explanation/modem.md#
 Not tested yet: a connection from a phone over Wi-Fi, and the FT-70D cable.
 
 ## Apps for Android
+
+The Bluetooth mode is made for [Callstone](https://github.com/Fede-26/callstone), and was tested only with it. It follows the open [BLE KISS API](https://github.com/hessu/aprs-specs/blob/master/BLE-KISS-API.md), so other apps
+that know this profile can use it too.
 
 |           | [Callstone](https://github.com/Fede-26/callstone) | [APRSdroid](https://github.com/ge0rg/aprsdroid) |
 | --------- | ------------------------ | --------------------------------------- |

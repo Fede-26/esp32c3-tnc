@@ -1,6 +1,7 @@
 # Build the board
 
-This guide connects the ESP32-C3 to a handheld radio. The parts and the circuit are in the [hardware reference](../reference/hardware.md).
+This guide connects the ESP32-C3 to a handheld radio. The [list of what you need](../../README.md#what-you-need) is in the README, and the circuit in the
+[hardware reference](../reference/hardware.md).
 
 Build the circuit on a breadboard first and try it with your radio. The levels differ between radios, and a resistor is easier to change there.
 

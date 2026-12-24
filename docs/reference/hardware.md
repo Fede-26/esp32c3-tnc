@@ -3,7 +3,10 @@
 ## Board
 
 ESP32-C3 with 4 MB of flash and a 0.42 inch OLED of 72 by 40 points, controller SSD1306, at I2C address 0x3C. Several makers sell it, often in purple or black, about 25 by 20 mm,
-with two rows of 8 pins that are 17.78 mm apart.
+with two rows of 8 pins that are 17.78 mm apart. This project uses a purple one. Zephyr describes a board with the same display and pins as
+[ESP32C3 0.42 OLED](https://docs.zephyrproject.org/latest/boards/01space/esp32c3_042_oled/doc/index.html).
+
+Before you buy one, check that the display is on GPIO 5 and 6. For another wiring, change the pins in [`main/board.h`](../how-to/change-the-firmware.md#use-another-board).
 
 The firmware also works without a display, for example on an ESP32-C3 Super Mini.
 
@@ -36,6 +39,8 @@ Free: 0, 1, 4, 20 and 21. The chip reads 2, 8 and 9 when it starts, so the circu
 | R8         | 1 kΩ                  | Limits the current into the base                                      |
 | R9         | 10 kΩ                 | Keeps the PTT off while the chip starts                               |
 | Q1         | PN2222                | Connects PTT to ground. Its pins are emitter, base, collector, seen from the flat side |
+
+All of these are parts of a classic Arduino starter kit. The [README](../../README.md#what-you-need) has the shopping list.
 
 ## Cables
 
