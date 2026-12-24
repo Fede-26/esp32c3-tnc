@@ -79,8 +79,10 @@ static void run(const test_t *t)
     failures += !ok;
 }
 
-int main(void)
+/** Without an argument everything runs. "sound" or "noise" choose one half, so that both can run at the same time. */
+int main(int count, char **arguments)
 {
+    bool sound = count < 2 || !strcmp(arguments[1], "sound"), noise = count < 2 || !strcmp(arguments[1], "noise");
     static const test_t tests[] = {
         {"clean", 80, 4000, 0, 1, 0, 0, 100},
         {"the longest frame", 256, 4000, 0, 1, 0, 0, 100},
@@ -94,14 +96,14 @@ int main(void)
         {"a hole of 25 ms, with FX.25", 80, 4000, 16, 1, 0, 330, 95},
         {"a frame too long for FX.25", 256, 4000, 64, 1, 0, 0, 100},
     };
-    for (unsigned i = 0; i < sizeof tests / sizeof *tests; i++) run(&tests[i]);
+    for (unsigned i = 0; sound && i < sizeof tests / sizeof *tests; i++) run(&tests[i]);
 
     size = right = wrong = 0;
     afsk_rx_init(&rx, found, NULL, true);
-    for (int i = 0; i < AFSK_RATE * 300; i++) {
+    for (int i = 0; noise && i < AFSK_RATE * 300; i++) {
         int16_t sample = lrint(gauss() * 1500);
         afsk_rx(&rx, &sample, 1);
     }
-    printf("%s five minutes of noise: %d frames\n", wrong ? "FAIL" : "ok  ", wrong);
+    if (noise) printf("%s five minutes of noise: %d frames\n", wrong ? "FAIL" : "ok  ", wrong);
     return failures || wrong;
 }

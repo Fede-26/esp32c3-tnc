@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>TNC settings</title>
+<style>
+  body { font: 1rem/1.5 system-ui, sans-serif; max-width: 26rem; margin: 1rem auto; padding: 0 1rem; color-scheme: light dark }
+  label { display: block; margin: .8rem 0 }
+  input, select, button { font: inherit; width: 100%; box-sizing: border-box; padding: .4rem }
+  small { opacity: .75 }
+</style>
+<h1>TNC settings</h1>
+<form>
+  <label>Connection
+    <select name="mode">
+      <option value="ble">Bluetooth</option>
+      <option value="hotspot">Own Wi-Fi network (this one)</option>
+      <option value="network">Existing Wi-Fi network</option>
+      <option value="usb">USB cable only</option>
+    </select></label>
+  <label>Name of the existing network <input name="ssid" maxlength="32" autocomplete="off"></label>
+  <label>Password of the existing network <input name="password" type="password" maxlength="63" autocomplete="off">
+    <small>Leave empty to keep the saved one.</small></label>
+  <label>Delay before the data (10 ms each) <input name="delay" type="number" min="0" max="255"></label>
+  <label>Persistence <input name="persistence" type="number" min="0" max="255"></label>
+  <label>Slot time (10 ms each) <input name="slot" type="number" min="1" max="255"></label>
+  <label>Audio level (%) <input name="level" type="number" min="1" max="100"></label>
+  <label>FX.25 check bytes
+    <select name="fx25"><option>0<option>16<option>32<option>64</select></label>
+  <label>Repair wrong bits <select name="repair"><option value="1">Yes<option value="0">No</select></label>
+  <label>Bluetooth pairing code
+    <select name="pairing"><option value="1">Yes<option value="0">No: anyone near can transmit</select></label>
+  <label>Language of the display <select name="italian"><option value="0">English<option value="1">Italiano</select></label>
+  <button>Save and restart</button>
+  <p role="status"></p>
+</form>
+<script>
+  const form = document.forms[0], status = document.querySelector('[role=status]')
+  fetch('/settings').then(r => r.text()).then(text => {
+    for (const line of text.trim().split('\n')) {
+      const at = line.indexOf('='), field = form.elements[line.slice(0, at)]
+      if (field) field.value = line.slice(at + 1)
+    }
+  }).catch(() => status.textContent = 'The TNC does not answer.')
+  form.onsubmit = async event => {
+    event.preventDefault()
+    const lines = [...new FormData(form)].filter(([name, value]) => name != 'password' || value).map(pair => pair.join('='))
+    try {
+      const answer = await fetch('/settings', { method: 'POST', headers: { 'X-TNC': '1' }, body: lines.join('\n') })
+      status.textContent = answer.ok ? 'Saved. The TNC restarts.' : 'Not valid: ' + await answer.text()
+    } catch { status.textContent = 'The TNC does not answer.' }
+  }
+</script>

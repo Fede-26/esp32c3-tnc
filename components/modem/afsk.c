@@ -84,6 +84,8 @@ static int tame(afsk_rx_t *rx, int value)
 static inline int filter(const int *taps, const int16_t *memory, int size)
 {
     int sum = 0;
+    // The chip spends more time on the loop than on the sum.
+#pragma GCC unroll 8
     for (int i = 0; i < size; i++) sum += taps[i] * memory[i];
     return sum >> 15;
 }
@@ -118,10 +120,11 @@ static void slice(afsk_slicer_t *s, int value, int loudness)
             s->locked = false;
         }
     }
-    if ((value > 0) != (s->before > 0)) {
+    int span = abs(value) + abs(s->before);
+    // A crossing with little sound around it is noise, and would move the clock.
+    if ((value > 0) != (s->before > 0) && span > loudness / 16) {
         // How long ago the line between the two samples crossed zero.
-        int span = abs(value) + abs(s->before);
-        uint32_t late = (uint32_t)(((uint64_t)STEP * abs(value)) / (span ? span : 1));
+        uint32_t late = (uint32_t)(((uint64_t)STEP * abs(value)) / span);
         int32_t error = phase - late;
         s->punctual = s->punctual << 1 | (abs(error) < 1 << 29);
         int good = __builtin_popcount(s->punctual);

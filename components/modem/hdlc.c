@@ -83,6 +83,8 @@ static int reread(const hdlc_rx_t *rx, uint8_t *out, int a, int b)
 }
 
 #define DOUBTS 8
+#define WEAK 4  // of 32, the usual strength of a tone
+#define MANY 12
 
 /**
  * The checksum is wrong. Turns around the least certain tones, one or two at a time, until it is right. A wrong frame
@@ -90,12 +92,14 @@ static int reread(const hdlc_rx_t *rx, uint8_t *out, int a, int b)
  */
 static void repair(hdlc_rx_t *rx)
 {
-    int doubt[DOUBTS], doubts = 0;
+    int doubt[DOUBTS], doubts = 0, weak = 0;
     uint8_t data[HDLC_MOST + 2];
 
     if (rx->count < (HDLC_LEAST + 2) * 8 + 8 || rx->count >= HDLC_TONES) return;
     for (int i = 1; i < rx->count - 8; i++) {
         int sure = abs(rx->tones[i]), j;
+        // Beyond hope, and each test is a chance to accept a wrong frame.
+        if (sure < WEAK && ++weak > MANY) return;
         if (doubts == DOUBTS && sure >= abs(rx->tones[doubt[DOUBTS - 1]])) continue;
         if (doubts < DOUBTS) doubts++;
         for (j = doubts - 1; j > 0 && sure < abs(rx->tones[doubt[j - 1]]); j--) doubt[j] = doubt[j - 1];
