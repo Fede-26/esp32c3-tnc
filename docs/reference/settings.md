@@ -16,6 +16,7 @@ Settings survive a restart. Change them with `tools/tnc.py PORT NAME=VALUE`, in 
 | `repair`      | 0, 1                                | 1        | Repair of received packets with wrong bits                          | Restart      |
 | `pairing`     | 0, 1                                | 1        | Bluetooth asks for a code                                           | Restart      |
 | `italian`     | 0, 1                                | 0        | Language of the display                                             | At once      |
+| `rotated`     | 0, 1                                | 0        | Turns the display by 180 degrees                                    | At once      |
 | `ssid`        | up to 32 bytes                      | empty    | Name of your network                                                | Restart      |
 | `password`    | 8 to 64 characters, or empty        | empty    | Its password. Empty for an open network. No command shows it        | Restart      |
 

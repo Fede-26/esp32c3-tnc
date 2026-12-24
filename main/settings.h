@@ -16,6 +16,7 @@ typedef struct {
     int repair;      // 1 to look for wrong bits
     int pairing;     // 1 to ask for the code on the display before BLE works
     int italian;     // language of the display
+    int rotated;     // 1 to turn the display by 180 degrees
     char ssid[33], password[65];
     char hotspot[17]; // the password of the hotspot, made at the first start
 } settings_t;

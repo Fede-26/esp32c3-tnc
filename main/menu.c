@@ -17,6 +17,7 @@ static const struct {
     {"repair", {"Repair", "Riparazione"}, offsetof(settings_t, repair), ON_OFF, true},
     {"pairing", {"Pairing code", "Codice BLE"}, offsetof(settings_t, pairing), ON_OFF, true},
     {"italian", {"Language", "Lingua"}, offsetof(settings_t, italian), LANGUAGE, false},
+    {"rotated", {"Rotate 180", "Ruota 180"}, offsetof(settings_t, rotated), ON_OFF, false},
 };
 #define ITEMS (int)(sizeof items / sizeof *items)
 // After the settings: save, cancel.

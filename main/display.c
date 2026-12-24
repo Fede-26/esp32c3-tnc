@@ -51,12 +51,14 @@ void display_address(const char *address)
 
 static bool write(const uint8_t *bytes, int size) { return i2c_master_transmit(oled, bytes, size, 50) == ESP_OK; }
 
-static bool begin(void)
+static bool begin(bool rotated)
 {
     // From U8g2, u8x8_d_ssd1306_72x40.c. The first byte says that commands follow.
     static const uint8_t commands[] = {0x00, 0xAE, 0xD5, 0x80, 0xA8, 0x27, 0xD3, 0x00, 0xAD, 0x30, 0x8D, 0x14, 0x40, 0xA6, 0xA4,
-                                       0x20, 0x00, 0xA1, 0xC8, 0xDA, 0x12, 0x81, 0xAF, 0xD9, 0x22, 0xDB, 0x20, 0x2E, 0xAF};
-    return write(commands, sizeof commands);
+                                       0x20, 0x00, 0xDA, 0x12, 0x81, 0xAF, 0xD9, 0x22, 0xDB, 0x20, 0x2E, 0xAF};
+    // The visible columns are in the middle of the controller, so OFFSET is the same both ways.
+    const uint8_t direction[] = {0x00, rotated ? 0xA0 : 0xA1, rotated ? 0xC0 : 0xC8};
+    return write(direction, sizeof direction) && write(commands, sizeof commands);
 }
 
 static bool show(screen_t screen)
@@ -131,7 +133,7 @@ static void button(void)
 static void task(void *unused)
 {
     static screen_t shown, next;
-    bool ready = false;
+    bool ready = false, rotated = false;
     unsigned tick = 0;
     while (true) {
         vTaskDelay(pdMS_TO_TICKS(TICK));
@@ -140,8 +142,11 @@ static void task(void *unused)
         // When the power comes on, the display can be slower than the chip.
         if (!oled && tick % 50 == 0) find();
         if (!oled) continue;
-        if (!ready) {
-            ready = begin();
+        // At once from the menu too, to see it before it is saved.
+        bool wanted = open ? menu.draft.rotated : settings.rotated;
+        if (!ready || wanted != rotated) {
+            rotated = wanted;
+            ready = begin(rotated);
             memset(shown, 0xFF, sizeof shown); // the memory of the display starts with noise
         }
         taskENTER_CRITICAL(&lock);

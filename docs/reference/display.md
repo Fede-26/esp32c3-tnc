@@ -28,7 +28,8 @@ While a phone pairs, the code covers every page.
 
 ## Menu
 
-In the menu a short press goes to the next line. A long press changes the value, and goes on while you hold the button. Nothing takes effect before **Save**. After 30 seconds without a
+In the menu a short press goes to the next line. A long press changes the value, and goes on while you hold the button. Language and rotation show at once, the rest
+takes effect after **Save**. After 30 seconds without a
 press the menu closes and forgets the changes.
 
 | Line           | Values                                                      | [Setting](settings.md) |
@@ -40,6 +41,7 @@ press the menu closes and forgets the changes.
 | `Repair`       | `ON`, `OFF`                                                 | `repair`               |
 | `Pairing code` | `ON`, `OFF`. Read [who can use your radio](../explanation/security.md) before you turn it off | `pairing` |
 | `Language`     | `English`, `Italiano`                                       | `italian`              |
+| `Rotate 180`   | `ON`, `OFF`. Turns the display upside down                  | `rotated`              |
 | `Save`         | Keeps the changes, and restarts if one of them needs it     |                        |
 | `Cancel`       | Forgets the changes                                         |                        |
 

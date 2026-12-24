@@ -23,6 +23,7 @@ static const struct {
     {"repair", &settings.repair, 1, 0, 1},
     {"pairing", &settings.pairing, 1, 0, 1},
     {"italian", &settings.italian, 0, 0, 1},
+    {"rotated", &settings.rotated, 0, 0, 1},
 };
 #define NUMBERS (int)(sizeof numbers / sizeof *numbers)
 

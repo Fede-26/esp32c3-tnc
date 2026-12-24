@@ -65,10 +65,13 @@ int main(void)
     go(&menu, 6);
     menu_hold(&menu);
     check("the language changes at once", shows(&menu, "Lingua", "Italiano"));
+    menu_next(&menu);
+    menu_hold(&menu);
+    check("rotation", shows(&menu, "Ruota 180", "ON"));
     go(&menu, last - 2);
     check("says that it restarts", shows(&menu, "Salva", "e riavvia") && menu_restarts(&menu));
     menu_save(&menu, set);
-    check("saves only the changes", !strcmp(saved, "mode=3 level=10 fx25=16 italian=1 "));
+    check("saves only the changes", !strcmp(saved, "mode=3 level=10 fx25=16 italian=1 rotated=1 "));
 
     menu_open(&menu, &start);
     go(&menu, 1);
