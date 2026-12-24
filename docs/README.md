@@ -1,5 +1,7 @@
 # Documentation
 
+Organised with [Diátaxis](https://diataxis.fr/).
+
 ## Tutorial
 
 - [Your first packets, without a radio](tutorials/first-packets.md)

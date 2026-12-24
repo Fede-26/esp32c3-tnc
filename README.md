@@ -44,16 +44,37 @@ USB works in every mode, so it is there when Bluetooth is not. The guides: [Blue
 | Packets decoded in the same test  | 1002 of 1600             | 741 of 1600                                    |
 | Tried with a radio                | Yes, with a Baofeng      | Yes, with a Baofeng                            |
 
-## Start here
+## Documentation
 
-| You want to                                 | Read                                                                 |
-| ------------------------------------------- | -------------------------------------------------------------------- |
-| Try the firmware on a bare board            | [Your first packets, without a radio](docs/tutorials/first-packets.md) |
-| Build the circuit                           | [Build the board](docs/how-to/build-the-board.md)                    |
-| Connect a Baofeng or a Yaesu FT-70D         | [Connect a radio](docs/how-to/connect-a-radio.md)                    |
-| Do one thing                                | [How-to guides](docs/README.md#how-to-guides)                        |
-| Look up a pin, a setting or a command       | [Reference](docs/README.md#reference)                                |
-| Know how it works and why                   | [Explanation](docs/README.md#explanation)                            |
+The pages in [`docs/`](docs/README.md) are organised with [Diátaxis](https://diataxis.fr/). Start with the tutorial: it needs no radio and no soldering.
+
+### [Tutorial](docs/README.md#tutorial): learn by doing
+
+- [Your first packets, without a radio](docs/tutorials/first-packets.md)
+
+### [How-to guides](docs/README.md#how-to-guides): do one thing
+
+- [Build the board](docs/how-to/build-the-board.md)
+- [Connect a Baofeng or a Yaesu FT-70D](docs/how-to/connect-a-radio.md)
+- [Set the volume and the transmit level](docs/how-to/set-the-levels.md)
+- [Connect a phone over Bluetooth](docs/how-to/connect-over-bluetooth.md)
+- [Connect over Wi-Fi](docs/how-to/connect-over-wifi.md)
+- [Connect a computer or a phone over USB](docs/how-to/connect-over-usb.md)
+- [Solve a problem](docs/how-to/solve-a-problem.md)
+- [Change the firmware](docs/how-to/change-the-firmware.md)
+
+### [Reference](docs/README.md#reference): look up a fact
+
+- [Hardware](docs/reference/hardware.md): pins, parts, circuit, cables
+- [Settings and commands](docs/reference/settings.md)
+- [Protocols](docs/reference/protocols.md): KISS, Bluetooth, TCP, AX.25, FX.25
+- [Display and button](docs/reference/display.md)
+
+### [Explanation](docs/README.md#explanation): understand how and why
+
+- [How the firmware works](docs/explanation/architecture.md)
+- [The modem](docs/explanation/modem.md)
+- [Who can use your radio](docs/explanation/security.md)
 
 You need an amateur radio licence to transmit.
 
