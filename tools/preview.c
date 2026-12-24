@@ -20,7 +20,7 @@ int main(void)
     views[4].code = 48213;
     views[5].page = PAGE_LINK, views[5].mode = 2, strcpy(views[5].address, "192.168.4.1");
     views[6].page = PAGE_LINK, views[6].mode = 3, strcpy(views[6].address, "192.168.100.123");
-    views[7].italian = true, views[7].volume = 1;
+    views[7].place = 1, views[7].places = 9, strcpy(views[7].item, "Connection"), strcpy(views[7].value, "BLE");
 
     int width = 4 * (SCREEN_WIDTH + GAP) + GAP, height = 2 * (SCREEN_PAGES * 8 + GAP) + GAP;
     static screen_t screens[8];

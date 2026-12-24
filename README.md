@@ -10,6 +10,7 @@ USB.
 - **Decodes weak and distorted packets**: 16 slicers, filters against hum and clicks, and repair of wrong bits. In our [measurements](docs/explanation/modem.md#measurements)
   it decodes more packets than Direwolf 1.7 with its standard options.
 - **FX.25** forward error correction. Older receivers still decode the packets.
+- **Menu on the display**, with one button, that saves the settings.
 - **Shows the volume** of the radio as low, good or high, the last station and its message.
 - **Pairs with a code** on the display, so that nobody else transmits with your radio.
 

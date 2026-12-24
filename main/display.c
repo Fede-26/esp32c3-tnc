@@ -7,6 +7,7 @@
 #include <string.h>
 #include "board.h"
 #include "links.h"
+#include "menu.h"
 #include "receiver.h"
 #include "screen.h"
 #include "settings.h"
@@ -15,10 +16,14 @@
 #define ADDRESS 0x3C
 #define OFFSET 28 // of the visible 72 columns in the 128 of the controller
 #define TICK 20   // ms
-#define LONG (1500 / TICK)
+#define LONG (800 / TICK)
+#define AGAIN (600 / TICK) // while the button stays down
+#define FORGOTTEN (30000 / TICK)
 
 static i2c_master_dev_handle_t oled;
 static view_t view = {.code = -1};
+static menu_t menu;
+static bool open;
 static portMUX_TYPE lock = portMUX_INITIALIZER_UNLOCKED;
 
 int display_found(void) { return oled != NULL; }
@@ -64,24 +69,65 @@ static bool show(screen_t screen)
     return true;
 }
 
+static bool pressed(void) { return !gpio_get_level(PIN_BUTTON); }
+
+static void save(void)
+{
+    menu_save(&menu, settings_set);
+    if (!menu_restarts(&menu)) return;
+    // The chip must not find the button pressed when it starts, or it could wait for a new firmware.
+    while (pressed()) vTaskDelay(pdMS_TO_TICKS(TICK));
+    transmitter_release();
+    esp_restart();
+}
+
+/** True if a button that stays down may go on. */
+static bool hold(void)
+{
+    if (!open) {
+        menu_open(&menu, &settings);
+        open = true;
+        // Without a display nobody sees a menu. There the button goes to the next mode.
+        if (!oled) {
+            menu_hold(&menu);
+            save();
+        }
+        return false;
+    }
+    menu_end_t end = menu_hold(&menu);
+    if (end == MENU_STAY) return true;
+    open = false;
+    if (end == MENU_SAVE) save();
+    return false;
+}
+
+static void button(void)
+{
+    static int held, idle;
+    static bool again;
+    if (pressed()) {
+        idle = 0;
+        held++;
+        if (held == LONG || (again && held > LONG && (held - LONG) % AGAIN == 0)) again = hold();
+        return;
+    }
+    if (held > 1 && held < LONG) {
+        if (open) menu_next(&menu);
+        else view.page = (view.page + 1) % PAGES;
+    }
+    held = 0;
+    again = false;
+    if (++idle > FORGOTTEN) open = false;
+}
+
 static void task(void *unused)
 {
     static screen_t shown, next;
     bool ready = false;
-    int held = 0;
     unsigned tick = 0;
     while (true) {
         vTaskDelay(pdMS_TO_TICKS(TICK));
-        if (!gpio_get_level(PIN_BUTTON)) {
-            if (++held == LONG) {
-                settings_set("mode", mode_names[(settings.mode + 1) % 4]);
-                transmitter_release();
-                esp_restart();
-            }
-        } else {
-            if (held > 1) view.page = (view.page + 1) % PAGES;
-            held = 0;
-        }
+        button();
         if (!oled || ++tick % 10) continue;
         if (!ready) {
             ready = begin();
@@ -95,7 +141,12 @@ static void task(void *unused)
         now.volume = receiver_volume();
         now.linked = links_connected();
         now.sent = links_sent();
-        now.italian = settings.italian;
+        now.italian = open ? menu.draft.italian : settings.italian;
+        if (open) {
+            now.place = menu.place + 1;
+            now.places = menu_places();
+            menu_text(&menu, now.item, now.value);
+        }
         screen_draw(next, &now);
         if (!ready || !memcmp(next, shown, sizeof shown)) continue;
         // After an error everything starts again, because the display may have lost its power.

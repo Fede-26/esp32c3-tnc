@@ -21,8 +21,9 @@ run modem test_modem.c sound $modem/*.c
 run noise test_modem.c noise $modem/*.c
 run tcp test_tcp.c "" ../main/tcp.c $modem/kiss.c
 run screen test_screen.c "" ../main/screen.c ../main/font.c
+run menu test_menu.c "" ../main/menu.c
 wait
-for name in fx25 kiss modem noise tcp screen; do
+for name in fx25 kiss modem noise tcp screen menu; do
     echo "== $name"
     cat "$out/$name.txt"
 done

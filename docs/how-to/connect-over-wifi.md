@@ -4,7 +4,7 @@ Programs connect with KISS over TCP to port 8001, at most three at a time.
 
 ## On the network of the TNC
 
-1. Hold **BOOT** for a second and a half until the first line says `HOTSPOT`.
+1. Hold **BOOT** for a second to open the [menu](../reference/display.md#menu). Hold it again until `Connection` is `HOTSPOT`. Then press briefly until `Save`, and hold.
 2. Press **BOOT** briefly until the display shows a password. Join the network with the name of the TNC and enter it.
 3. In your app use the address `192.168.4.1` and the port 8001.
 

@@ -1,6 +1,7 @@
 # Settings and commands
 
-Settings survive a restart. Change them with `tools/tnc.py PORT NAME=VALUE`, or on the page `http://192.168.4.1` while the TNC makes its own network.
+Settings survive a restart. Change them with `tools/tnc.py PORT NAME=VALUE`, in the [menu](display.md#menu) of the display, or on the page
+`http://192.168.4.1` while the TNC makes its own network.
 
 ## Settings
 

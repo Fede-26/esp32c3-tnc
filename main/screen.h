@@ -20,6 +20,8 @@ typedef struct {
     char from[10], text[68]; // of the last packet
     char address[16];       // on the network
     char password[17];      // of the hotspot
+    int place, places;      // in the menu, from 1. 0 while it is closed
+    char item[13], value[13];
 } view_t;
 
 typedef uint8_t screen_t[SCREEN_PAGES][SCREEN_WIDTH];

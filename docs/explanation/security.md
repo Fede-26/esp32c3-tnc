@@ -11,7 +11,7 @@ A TNC transmits what a program tells it to, with your radio and under your respo
 
 With `pairing=0` anyone within some tens of metres can transmit over Bluetooth, without a trace. Use it at home, or not at all.
 
-Settings can only change over USB and on the page of the own network. A program on Bluetooth or TCP cannot reach them.
+Settings can only change with the button, over USB and on the page of the own network. A program on Bluetooth or TCP cannot reach them.
 
 The TNC does not protect what it stores. Whoever has the board can read the password of your network from its memory.
 

@@ -82,6 +82,17 @@ static void link(screen_t screen, const view_t *v)
     }
 }
 
+static void menu(screen_t screen, const view_t *v)
+{
+    char line[32];
+    snprintf(line, sizeof line, "MENU %5d/%d", v->place, v->places);
+    put(screen, 0, line);
+    invert(screen, 0);
+    put(screen, 1, v->item);
+    put(screen, 2, v->value);
+    put(screen, 4, v->place > v->places - 2 ? (v->italian ? "tieni: ok" : "hold: ok") : v->italian ? "tieni:cambia" : "hold: change");
+}
+
 void screen_draw(screen_t screen, const view_t *v)
 {
     memset(screen, 0, sizeof(screen_t));
@@ -92,7 +103,8 @@ void screen_draw(screen_t screen, const view_t *v)
         put_large(screen, 2, code);
         return;
     }
-    if (v->page == PAGE_PACKET) packet(screen, v);
+    if (v->place) menu(screen, v);
+    else if (v->page == PAGE_PACKET) packet(screen, v);
     else if (v->page == PAGE_LINK) link(screen, v);
     else state(screen, v);
 }

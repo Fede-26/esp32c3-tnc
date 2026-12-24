@@ -4,7 +4,8 @@ Bluetooth is the standard mode. The app must support KISS over Bluetooth Low Ene
 [common profile](https://github.com/hessu/aprs-specs/blob/master/BLE-KISS-API.md). Apps for classic Bluetooth do not find the TNC: this chip has no classic
 Bluetooth.
 
-1. If the first line of the display does not say `BLE`, hold **BOOT** for a second and a half. Each time the TNC goes to the next mode and restarts.
+1. If the first line of the display does not say `BLE`, choose `BLE` in the [menu](../reference/display.md#menu): hold **BOOT** for a second to open it, and
+   again to change `Connection`. Then press briefly until `Save`, and hold.
 2. In the app choose Bluetooth or BLE. If it shows a list, take the name on the display, such as `TNC-1A2B`.
 3. The phone asks for a code, and the display shows it. Enter it within 30 seconds. The phone remembers the TNC after that.
 4. The display changes from `--` to `ON`.
