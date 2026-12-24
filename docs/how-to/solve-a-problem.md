@@ -5,7 +5,8 @@ Start with `tools/tnc.py PORT status`. The [reference](../reference/settings.md#
 ## It receives nothing
 
 - `volume` stays near 0: open the squelch, check the cable, and check that the plug sits deep enough.
-- `middle` is far from 1650 mV: the receive circuit has a fault. Near 3000 mV, C1 is missing.
+- `middle` is far from 1650 mV: the receive circuit has a fault. Near 3000 mV, C1 is missing. About 100 mV too high, something else may
+  load the 3V3 pin: a second board on the same breadboard did.
 - The volume is good and `plain` does not grow: listen for packets. APRS uses 144.800 MHz in Europe and 144.390 MHz in North America.
 - `lost` grows: the chip is too slow for something. Please open an issue.
 

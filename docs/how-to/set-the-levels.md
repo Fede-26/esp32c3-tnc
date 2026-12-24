@@ -21,6 +21,7 @@ sound ends.
 ## Transmit level
 
 You need a second radio, and a dummy load or a free channel. Most radios distort when the level is too high, and then nobody decodes you.
+The default of 90 was right for a Baofeng.
 
 1. Send a packet from your app and listen to it on the second radio.
 2. Compare it with the packets of other stations. Yours should be a little quieter than the loudest ones.

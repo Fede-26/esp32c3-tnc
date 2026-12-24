@@ -16,9 +16,10 @@ USB.
 
 ## Status
 
-Early development. The firmware runs on the board: the modem, transmission and reception through the pins of the chip, USB, the four modes and the display controller were
-tested there. [Callstone](https://github.com/Fede-26/callstone) connects to it over Bluetooth. The radio circuit works with a Raspberry Pi Pico and a Baofeng, and nobody has tried it yet with this board. A connection
-from a phone over Wi-Fi is not tested yet.
+Early development. On a breadboard with a Baofeng it receives and transmits: packets went from a phone with [Callstone](https://github.com/Fede-26/callstone), over Bluetooth, to a second radio and back.
+Transmission works with FX.25 too. The [measurements](docs/explanation/modem.md#with-radios) have the numbers. The radio transmitted into a dummy load, so the range on the air is unknown.
+
+Not tested yet: a connection from a phone over Wi-Fi, the FT-70D cable and the layout for the perfboard.
 
 ## The version for the Raspberry Pi Pico
 
@@ -31,7 +32,7 @@ from a phone over Wi-Fi is not tested yet.
 | TNC with commands and a mailbox   | No, KISS only            | Yes, or KISS                                   |
 | Transmit level                    | In the settings          | With resistors                                 |
 | Packets decoded in the same test  | 1002 of 1600             | 741 of 1600                                    |
-| Tried with a radio                | Not yet                  | Yes, with a Baofeng                            |
+| Tried with a radio                | Yes, with a Baofeng      | Yes, with a Baofeng                            |
 
 ## Start here
 
