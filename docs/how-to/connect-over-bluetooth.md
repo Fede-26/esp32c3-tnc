@@ -21,6 +21,8 @@ If you deleted the TNC on the phone, just connect again. To make the TNC forget 
 tools/tnc.py PORT forget
 ```
 
+Then delete the TNC in the Bluetooth settings of each phone too. A phone that keeps the old key cannot connect.
+
 ## Without a code
 
 An app or a phone that cannot pair needs this:
