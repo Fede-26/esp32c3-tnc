@@ -49,8 +49,8 @@ To try the firmware alone, the board and the USB cable are enough: see the [tuto
 
 ## Status
 
-Early development. On a breadboard and soldered on the perfboard, with a Baofeng, it receives and transmits: packets went from a phone with [Callstone](https://github.com/Fede-26/callstone), over Bluetooth, to a second radio and back.
-Transmission works with FX.25 too. The [measurements](docs/explanation/modem.md#with-radios) have the numbers. The radio transmitted into a dummy load, so the range on the air is unknown.
+On a breadboard and soldered on the perfboard, with a Baofeng, it receives and transmits: packets went from a phone with [Callstone](https://github.com/Fede-26/callstone), over Bluetooth, to a second radio and back. The soldered board does the same with an FT-70D, tested from a computer over USB.
+Transmission works with FX.25 too. The [measurements](docs/explanation/modem.md#with-radios) have the numbers. The Baofeng transmitted into a dummy load, so the range on the air is unknown.
 
 Not tested yet: a connection from a phone over Wi-Fi.
 
