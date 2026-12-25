@@ -51,7 +51,7 @@ All of these are parts of a classic Arduino starter kit. The [README](../../READ
 | MIC    | 3.5 mm plug, ring      | Contact 3 from the tip, second ring  |
 | PTT    | 3.5 mm plug, sleeve    | Contact 3 too, through 2 kΩ          |
 
-The Baofeng cable was tried in both directions. The FT-70D cable follows published circuits and was not tried yet. The [guide](../how-to/connect-a-radio.md) has the sources and the settings of the radios.
+Both cables were tried in both directions. The FT-70D cable follows published circuits. The [guide](../how-to/connect-a-radio.md) has the sources and the settings of the radios.
 
 ## Measured
 

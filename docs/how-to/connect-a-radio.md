@@ -47,7 +47,7 @@ Set the radio:
 
 The FT-70D has no control for the microphone level. Set it on the [TNC](set-the-levels.md#transmit-level).
 
-**Nobody has tried this cable with this board yet.** The circuit with 2 kΩ and the advice about `RX SAVE` are in the
+This cable was tried with this board and a Baofeng as the second radio, close together: 5 of 5 packets in each direction, with `level=80`. The circuit with 2 kΩ and the advice about `RX SAVE` are in the
 [Advance Manual](https://www.yaesu.com/Files/DFDF4D53-1B78-7375-E6C7A6E4B192BE13/FT-70DR_DE_AM_ENG_1907-F.pdf) of the radio, page 43. The contacts of the plug are in an
 [interface by Masters Communications](https://www.masterscommunications.com/products/radio-adapter/dra/pdf/FT70D-Soundcard-TNC-Interface.pdf) that works with an FT-70D. The manual has a capacitor of 10 µF for
 the microphone, and this board 100 nF, which makes the low tone a little weaker. If your packets sound clean but nobody decodes them, try 1 µF or more for C3, with its positive side towards the radio if it has one.

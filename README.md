@@ -5,6 +5,8 @@ USB. The other parts are those of a classic Arduino starter kit.
 
 The Bluetooth connection was developed for [Callstone](https://github.com/Fede-26/callstone), my APRS app for Android.
 
+![The TNC soldered on a perfboard, with the display on](docs/images/soldered-board.jpg)
+
 ![The pages of the display](docs/images/display.png)
 
 - **1200 baud AFSK**, the packet radio of VHF, in both directions.
@@ -50,7 +52,7 @@ To try the firmware alone, the board and the USB cable are enough: see the [tuto
 Early development. On a breadboard and soldered on the perfboard, with a Baofeng, it receives and transmits: packets went from a phone with [Callstone](https://github.com/Fede-26/callstone), over Bluetooth, to a second radio and back.
 Transmission works with FX.25 too. The [measurements](docs/explanation/modem.md#with-radios) have the numbers. The radio transmitted into a dummy load, so the range on the air is unknown.
 
-Not tested yet: a connection from a phone over Wi-Fi, and the FT-70D cable.
+Not tested yet: a connection from a phone over Wi-Fi.
 
 ## Apps for Android
 
